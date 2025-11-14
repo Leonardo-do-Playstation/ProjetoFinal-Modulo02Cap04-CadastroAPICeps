@@ -1,0 +1,12 @@
+input:read-only {
+  background-color: #e9ebef !important;
+  cursor: not-allowed;
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+input:read-write {
+    background-color: #fff; 
+    cursor: text;
+}
