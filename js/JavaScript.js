@@ -8,7 +8,7 @@ function search(){
 
 document.getElementById("inputCep").onblur = function() {
     let cep = this.value;
-    alert("O CEP digitado foi: " + cep); //Teste
+    alert("O CEP digitado foi: " + cep);  //Teste
 };
 
 
