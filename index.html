@@ -18,18 +18,18 @@
         </section>
 
         <section>
-            <div class="container p-5 mt-1 shadow bg-body rounded" style="width: 1500px; height: 700px;">
+            <div class="container p-5 mt-1 shadow bg-body rounded" style="width: 100%; min-height: 300px;">
                 <div class="row">
                     <div class="col-6">
                         <div class="mb-3 text-start">
-                            <label for="inputName" class="form-label">Nome</label>
+                            <label for="inputName" class="form-label">Nome:</label>
                             <input type="text" class="form-control" id="inputName" required>
                         </div>
 
                     </div>
                     <div class="col-6">
                         <div class="mb-3 text-start">
-                            <label for="inputLastName" class="form-label">Sobrenome</label>
+                            <label for="inputLastName" class="form-label">Sobrenome:</label>
                             <input type="text" class="form-control" id="inputLastName" required>
                         </div>
 
@@ -53,7 +53,7 @@
                     <div class="col-2">
                         <div class="mb-3 text-start">
                             <label for="inputNumber" class="form-label">Número:</label>
-                            <input type="text" class="form-control" id="inputNumber" readonly>
+                            <input type="text" class="form-control" id="inputNumber" readonly required>
                         </div>
                     </div>
                 </div>
@@ -80,16 +80,33 @@
                     </div>
                 </div>
 
-            </div>
-        </section>
-    </div>
+                <button type="submit" class="btn btn-primary mb-5">Salvar</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-        crossorigin="anonymous"></script>
-    <script src="js/JavaScript.js"></script>
-    <script src="js/jquery-3.6.0.min.js"></script>
-    <script src="js/jquery.mask.min.js"></script>
+                <section>
+                    <table class="table" id="tableClients">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col" class="text-start">Nome Completo</th>
+                                <th scope="col">Endereço</th>
+                                <th scope="col">CEP</th>
+                                <th scope="col">Bairro</th>
+                                <th scope="col">Cidade</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+                crossorigin="anonymous"></script>
+            <script src="js/JavaScript.js"></script>
+            <script src="js/jquery-3.6.0.min.js"></script>
+            <script src="js/jquery.mask.min.js"></script>
 </body>
 
 </html>
