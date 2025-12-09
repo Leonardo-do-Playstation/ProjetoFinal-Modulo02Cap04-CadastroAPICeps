@@ -19,72 +19,74 @@
 
         <section>
             <div class="container p-5 mt-1 shadow bg-body rounded" style="width: 100%; min-height: 300px;">
-                <div class="row">
-                    <div class="col-6">
-                        <div class="mb-3 text-start">
-                            <label for="inputName" class="form-label">Nome:</label>
-                            <input type="text" class="form-control"  autocomplete="off" id="inputName" required>
+                <form id="formCep">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3 text-start">
+                                <label for="inputName" class="form-label">Nome:</label>
+                                <input type="text" class="form-control" autocomplete="off" id="inputName" required>
+                            </div>
+
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3 text-start">
+                                <label for="inputLastName" class="form-label">Sobrenome:</label>
+                                <input type="text" class="form-control" autocomplete="off" id="inputLastName" required>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <div class="mb-3 text-start">
+                                <label for="inputCep" class="form-label">Pesquise pelo CEP:</label>
+                                <div class="d-flex align-items-center">
+                                    <input type="text" class="form-control me-2 w-auto" id="inputCep" required>
+                                    <div id="cepError" class="text-danger small" style="white-space: nowrap;"></div>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
-                    <div class="col-6">
-                        <div class="mb-3 text-start">
-                            <label for="inputLastName" class="form-label">Sobrenome:</label>
-                            <input type="text" class="form-control" autocomplete="off"  id="inputLastName" required>
+                    <div class="row">
+                        <div class="col-10">
+                            <div class="mb-3 text-start">
+                                <label for="viewAdress" class="form-label">Endereço:</label>
+                                <input type="text" class="form-control" id="viewAdress" readonly>
+                            </div>
                         </div>
-
+                        <div class="col-2">
+                            <div class="mb-3 text-start">
+                                <label for="inputNumber" class="form-label">Número:</label>
+                                <input type="text" class="form-control" id="inputNumber" readonly required>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-3">
-                        <div class="mb-3 text-start">
-                            <label for="inputCep" class="form-label">Pesquise pelo CEP:</label>
-                            <div class="d-flex align-items-center">
-                                <input type="text" class="form-control me-2 w-auto" id="inputCep" required>
-                                <div id="cepError" class="text-danger small" style="white-space: nowrap;"></div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3 text-start">
+                                <label for="viewQuarter" class="form-label">Bairro:</label>
+                                <input type="text" class="form-control" id="viewQuarter" readonly>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3 text-start">
+                                <label for="viewCity" class="form-label">Cidade:</label>
+                                <input type="text" class="form-control" id="viewCity" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">
+                            <div class="mb-3 text-start">
+                                <label for="viewState" class="form-label">Estado:</label>
+                                <input type="text" class="form-control" id="viewState" readonly>
                             </div>
                         </div>
                     </div>
 
-                </div>
-                <div class="row">
-                    <div class="col-10">
-                        <div class="mb-3 text-start">
-                            <label for="viewAdress" class="form-label">Endereço:</label>
-                            <input type="text" class="form-control" id="viewAdress" readonly>
-                        </div>
-                    </div>
-                    <div class="col-2">
-                        <div class="mb-3 text-start">
-                            <label for="inputNumber" class="form-label">Número:</label>
-                            <input type="text" class="form-control" id="inputNumber" readonly required>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-6">
-                        <div class="mb-3 text-start">
-                            <label for="viewQuarter" class="form-label">Bairro:</label>
-                            <input type="text" class="form-control" id="viewQuarter" readonly>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="mb-3 text-start">
-                            <label for="viewCity" class="form-label">Cidade:</label>
-                            <input type="text" class="form-control" id="viewCity" readonly>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-2">
-                        <div class="mb-3 text-start">
-                            <label for="viewState" class="form-label">Estado:</label>
-                            <input type="text" class="form-control" id="viewState" readonly>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary mb-5">Salvar</button>
+                <button type="submit" class="btn btn-primary mb-5" onclick="saveUser()">Salvar</button>
+                </form>
 
                 <section>
                     <table class="table" id="tableClients">

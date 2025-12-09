@@ -1,6 +1,10 @@
+var ceps = [];
+
+let inputNumber = document.getElementById('inputNumber');
+
 $("#inputCep").blur(function() {
- 
-    let inputNumber = document.getElementById('inputNumber');
+
+    clearCepFields();
 
     $("#cepError").text("");
 
@@ -12,19 +16,16 @@ $("#inputCep").blur(function() {
         $.getJSON(url, function(response) {
              if (response.erro) {
                 showErrorNotFindCep();
-                clearCepFields();
             }else{
-            showCep(response); 
+                showCep(response); 
                 inputNumber.removeAttribute('readonly');  
+                inputNumber.setAttribute('required', true);
             }
         }).fail(function() {
             showErrorNotFindCep();
-            clearCepFields();
-
         });
     } else {
         showErrorInvalidCep();
-        clearCepFields();
     }
 });
 
@@ -49,7 +50,34 @@ function clearCepFields() {
     $("#viewQuarter").val("");
     $("#viewCity").val("");
     $("#viewState").val("");
+    $("#inputNumber").val("");
     inputNumber.setAttribute('readonly', true);
+    inputNumber.removeAttribute('required');
+}
+
+function saveUser() {
+    var client = {
+        id: ceps.length,
+        cep: document.getElementById("inputCep").value,
+        address: document.getElementById("viewAdress").value,
+        quarter: document.getElementById("viewQuarter").value,
+        city: document.getElementById("viewCity").value,
+        state: document.getElementById("viewState").value,
+        number: document.getElementById("inputNumber").value
+    }
+
+       if (!formCep.checkValidity()) {
+        return false; 
+       }
+    
+    
+    ceps.push(client);
+
+    clearCepFields();
+    inputName.getElementById('inputCep').focus();
+    $("#inputName").val("");
+    $("#inputLastName").val("");
+    $("#inputCep").val("");
 }
 
 
