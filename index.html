@@ -19,34 +19,31 @@
 
         <section>
             <div class="container p-5 mt-1 shadow bg-body rounded" style="width: 100%; min-height: 300px;">
-                <form  onsubmit="saveUser(); return false;" id="formCep">
+                <form onsubmit="saveUser(); return false;" id="formCep">
                     <div class="row">
                         <div class="col-6">
                             <div class="mb-3 text-start">
                                 <label for="inputName" class="form-label">Nome:</label>
                                 <input type="text" class="form-control" autocomplete="off" id="inputName" required>
                             </div>
-
                         </div>
                         <div class="col-6">
                             <div class="mb-3 text-start">
                                 <label for="inputLastName" class="form-label">Sobrenome:</label>
                                 <input type="text" class="form-control" autocomplete="off" id="inputLastName" required>
                             </div>
-
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-3">
+                        <div class="col-6">
                             <div class="mb-3 text-start">
                                 <label for="inputCep" class="form-label">Pesquise pelo CEP:</label>
                                 <div class="d-flex align-items-center">
-                                    <input type="text" class="form-control me-2 w-auto" id="inputCep" required>
+                                    <input type="text" class="form-control w-50 me-4" id="inputCep" required>
                                     <div id="cepError" class="text-danger small" style="white-space: nowrap;"></div>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="row">
                         <div class="col-10">
@@ -85,7 +82,7 @@
                         </div>
                     </div>
 
-                <button type="submit" class="btn btn-primary mb-5">Salvar</button>
+                    <button type="submit" class="btn btn-primary mb-5">Salvar</button>
                 </form>
 
                 <section>

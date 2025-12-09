@@ -11,3 +11,18 @@ input:read-write {
     cursor: text;
 }
 
+thead {
+  display: table-header-group !important;
+  margin-bottom: 1rem;
+}
+
+#tableClients thead th {
+    border-bottom: 3px solid #444 !important;
+}
+
+#tableClients th,
+#tableClients td {
+    text-align: left !important;
+}
+
+

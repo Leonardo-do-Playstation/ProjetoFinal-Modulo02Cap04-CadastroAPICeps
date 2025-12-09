@@ -2,7 +2,7 @@ var ceps = [];
 
 let inputNumber = document.getElementById('inputNumber');
 
-$("#inputCep").blur(function() {
+$("#inputCep").blur(function () {
 
     clearCepFields();
 
@@ -14,23 +14,23 @@ $("#inputCep").blur(function() {
     if (cep.length === 8 && /^\d{8}$/.test(cep)) {
         let url = `https://viacep.com.br/ws/${cep}/json/`;
 
-        $.getJSON(url, function(response) {
-             if (response.erro) {
+        $.getJSON(url, function (response) {
+            if (response.erro) {
                 showErrorNotFindCep();
-                  cepValido = false;
-            }else{
-                showCep(response); 
+                cepValido = false;
+            } else {
+                showCep(response);
                 cepValido = true;
-                inputNumber.removeAttribute('readonly');  
+                inputNumber.removeAttribute('readonly');
                 inputNumber.setAttribute('required', true);
             }
-        }).fail(function() {
+        }).fail(function () {
             showErrorNotFindCep();
-              cepValido = false;
+            cepValido = false;
         });
     } else {
         showErrorInvalidCep();
-          cepValido = false;
+        cepValido = false;
     }
 });
 
@@ -88,14 +88,14 @@ function addNewRow(client) {
 
 
 function saveUser() {
-      if(!cepValido){
+    if (!cepValido) {
         return false;
-      }
-    
-      if (!formCep.checkValidity()) {
-        return false; 
-       }
-    
+    }
+
+    if (!formCep.checkValidity()) {
+        return false;
+    }
+
     var client = {
         id: ceps.length + 1,
         name: document.getElementById("inputName").value,
