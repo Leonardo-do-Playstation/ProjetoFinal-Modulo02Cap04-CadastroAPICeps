@@ -7,6 +7,7 @@ $("#inputCep").blur(function() {
     clearCepFields();
 
     $("#cepError").text("");
+    cepValido = false;
 
     let cep = $(this).val().replace("-", "");
 
@@ -16,16 +17,20 @@ $("#inputCep").blur(function() {
         $.getJSON(url, function(response) {
              if (response.erro) {
                 showErrorNotFindCep();
+                  cepValido = false;
             }else{
                 showCep(response); 
+                cepValido = true;
                 inputNumber.removeAttribute('readonly');  
                 inputNumber.setAttribute('required', true);
             }
         }).fail(function() {
             showErrorNotFindCep();
+              cepValido = false;
         });
     } else {
         showErrorInvalidCep();
+          cepValido = false;
     }
 });
 
@@ -55,9 +60,46 @@ function clearCepFields() {
     inputNumber.removeAttribute('required');
 }
 
+function addNewRow(client) {
+    var table = document.getElementById("tableClients");
+    var newRow = table.insertRow();
+
+    var idNode = document.createTextNode(client.id);
+    newRow.insertCell().appendChild(idNode);
+
+    var nameNode = document.createTextNode(client.name + " " + client.lastName);
+    newRow.insertCell().appendChild(nameNode);
+
+    var addressNode = document.createTextNode(client.address + ", " + client.number);
+    newRow.insertCell().appendChild(addressNode);
+
+    var cepNode = document.createTextNode(client.cep);
+    newRow.insertCell().appendChild(cepNode);
+
+    var quarterNode = document.createTextNode(client.quarter);
+    newRow.insertCell().appendChild(quarterNode);
+
+    var cityNode = document.createTextNode(client.city);
+    newRow.insertCell().appendChild(cityNode);
+
+    var stateNode = document.createTextNode(client.state);
+    newRow.insertCell().appendChild(stateNode);
+}
+
+
 function saveUser() {
+      if(!cepValido){
+        return false;
+      }
+    
+      if (!formCep.checkValidity()) {
+        return false; 
+       }
+    
     var client = {
-        id: ceps.length,
+        id: ceps.length + 1,
+        name: document.getElementById("inputName").value,
+        lastName: document.getElementById("inputLastName").value,
         cep: document.getElementById("inputCep").value,
         address: document.getElementById("viewAdress").value,
         quarter: document.getElementById("viewQuarter").value,
@@ -66,19 +108,18 @@ function saveUser() {
         number: document.getElementById("inputNumber").value
     }
 
-       if (!formCep.checkValidity()) {
-        return false; 
-       }
-    
-    
+    addNewRow(client);
+
     ceps.push(client);
 
     clearCepFields();
-    inputName.getElementById('inputCep').focus();
-    $("#inputName").val("");
-    $("#inputLastName").val("");
-    $("#inputCep").val("");
+    document.getElementById("inputCep").value = "";
+    document.getElementById("inputName").value = "";
+    document.getElementById("inputLastName").value = "";
+    document.getElementById("inputCep").focus();
+
 }
+
 
 
 

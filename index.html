@@ -19,7 +19,7 @@
 
         <section>
             <div class="container p-5 mt-1 shadow bg-body rounded" style="width: 100%; min-height: 300px;">
-                <form id="formCep">
+                <form  onsubmit="saveUser(); return false;" id="formCep">
                     <div class="row">
                         <div class="col-6">
                             <div class="mb-3 text-start">
@@ -85,7 +85,7 @@
                         </div>
                     </div>
 
-                <button type="submit" class="btn btn-primary mb-5" onclick="saveUser()">Salvar</button>
+                <button type="submit" class="btn btn-primary mb-5">Salvar</button>
                 </form>
 
                 <section>
